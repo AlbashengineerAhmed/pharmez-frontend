@@ -1,0 +1,624 @@
+/* Exact Pharmez Design Tokens, Component Classes & Animate.css Keyframes */
+:root {
+  --primary--color: #ffb000;
+  --secondary--color: #ffffff;
+  --accent--color: #2d5ea8;
+  --text--color: #475569;
+  --black--color: #111827;
+  --text--color2: #cbd5e1;
+  --grey--color: #64748b;
+  --brown--color: #1d427c;
+  --pink--color: #2d5ea8;
+  --dark--grey--color: #13294e;
+  --sky--blue--color: #efece4;
+  --yellow--color: #ffb000;
+  --grey2--color: #1c3d72;
+  --frozen--color: #dfdacd;
+  --light--lemon--color: #efece4;
+  --green--color: #16a34a;
+  --border--color: #e2ddd0;
+  --peach--color: #ef4444;
+  --black--family--color: #0f172a;
+  --border-color2: #d8d2c3;
+}
+
+/* Pharmez Typography Helpers */
+.special-text {
+  color: var(--accent--color);
+  font-size: 14px;
+  line-height: 24px;
+  margin-bottom: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.br-30 {
+  border-radius: 30px;
+}
+
+.background-lemon {
+  background-color: var(--light--lemon--color);
+}
+
+.bg-sky {
+  background-color: var(--sky--blue--color);
+}
+
+.text-lemon {
+  color: var(--primary--color) !important;
+}
+
+/* Pharmez Signature Pill Buttons */
+.primary_btn {
+  font-size: 16px;
+  min-width: 181px;
+  padding: 0 28px;
+  height: 58px;
+  line-height: 58px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 35px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--primary--color);
+  color: var(--black--color);
+  transition: all 0.5s ease-in-out;
+  cursor: pointer;
+}
+
+.primary_btn:hover {
+  color: var(--secondary--color);
+  background-color: var(--accent--color);
+}
+
+.banner-primary-btn:hover {
+  color: var(--accent--color);
+  background-color: var(--secondary--color);
+}
+
+.secondary_btn {
+  font-size: 16px;
+  min-width: 181px;
+  padding: 0 28px;
+  height: 58px;
+  line-height: 58px;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 35px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--accent--color);
+  color: var(--secondary--color);
+  transition: all 0.5s ease-in-out;
+  cursor: pointer;
+}
+
+.secondary_btn:hover {
+  color: var(--black--color);
+  background-color: var(--primary--color);
+}
+
+.elementary_btn {
+  min-width: 131px;
+  padding: 0 22px;
+  height: 44px;
+  line-height: 44px;
+  font-weight: 700;
+  text-align: center;
+  font-size: 14px;
+  border-radius: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary--color);
+  background-color: var(--brown--color);
+  transition: all 0.45s ease-in-out;
+}
+
+.elementary_btn:hover {
+  color: var(--secondary--color);
+  background-color: var(--accent--color);
+}
+
+.ordinary_btn {
+  min-width: 131px;
+  padding: 0 18px;
+  height: 44px;
+  line-height: 40px;
+  font-weight: 700;
+  text-align: center;
+  font-size: 14px;
+  border-radius: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--black--color);
+  background-color: var(--secondary--color);
+  border: 2px solid var(--black--color);
+  transition: all 0.35s ease-in-out;
+  cursor: pointer;
+}
+
+.ordinary_btn:hover {
+  color: var(--secondary--color);
+  background-color: var(--accent--color);
+  border-color: var(--accent--color);
+}
+
+.upload-btn {
+  color: var(--secondary--color);
+  border: 2px dashed rgba(239, 236, 228, 0.65);
+  border-radius: 50px;
+  height: 58px;
+  padding: 0 27px;
+  font-weight: 600;
+  transition: all 0.5s ease;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.upload-btn:hover {
+  color: var(--primary--color);
+  border-color: var(--secondary--color);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Header Icons & Cart Badge */
+.pharmez-header-bar {
+  background-color: var(--sky--blue--color);
+  border-radius: 25px;
+}
+
+.pharmez-header-icon {
+  filter: brightness(0);
+  transition: all 0.3s ease-in-out;
+}
+
+a:hover .pharmez-header-icon,
+button:hover .pharmez-header-icon {
+  filter: none;
+}
+
+.pharmez-contact-pill {
+  min-width: 138px;
+  background-color: var(--black--color);
+  color: var(--secondary--color);
+  height: 46px;
+  line-height: 46px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 100px;
+  transition: all 0.35s ease-in-out;
+}
+
+.pharmez-contact-pill:hover {
+  background-color: var(--accent--color);
+  color: var(--secondary--color);
+}
+
+/* Benefits Icon Floating Circle */
+.pharmez-benefit-circle {
+  width: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  box-shadow: 0 2px 67px rgb(0 0 0 / 5%);
+  background-color: var(--secondary--color);
+  transition: transform 0.5s ease-in-out, box-shadow 0.5s ease-in-out;
+}
+
+.pharmez-benefit-item:hover .pharmez-benefit-circle {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgb(45 94 168 / 16%);
+}
+
+/* Popular Categories Hover Magic */
+.popular-box {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--dark--grey--color);
+  transition: all 0.6s ease-in-out;
+}
+
+.popular-box .popular-img {
+  transition: all 0.6s ease-in-out;
+  border-radius: 20px;
+}
+
+.popular-box:hover .popular-img {
+  opacity: 0.6;
+  transform: scale(1.04);
+}
+
+.popular-box .category-content {
+  background-color: var(--secondary--color);
+  border-radius: 15px;
+  padding: 16px 14px;
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  text-align: center;
+  transition: all 0.45s ease-in-out;
+  z-index: 2;
+}
+
+.popular-box .category-content h6 {
+  color: var(--black--color);
+  font-weight: 700;
+  font-size: 18px;
+  transition: color 0.35s ease-in-out;
+}
+
+.popular-box:hover .category-content {
+  background-color: var(--dark--grey--color);
+}
+
+.popular-box:hover .category-content h6 {
+  color: var(--secondary--color);
+}
+
+.popular-box:hover .category-content p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.popular-box .popular-arrow-btn {
+  width: 61px;
+  height: 61px;
+  border-radius: 100%;
+  color: var(--black--color);
+  background-color: var(--primary--color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  opacity: 0;
+  transition: all 0.45s ease-in-out;
+  z-index: 3;
+}
+
+.popular-box:hover .popular-arrow-btn {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Seller Box — Clean Clinical E-Commerce Product Card */
+.seller-box {
+  padding: 14px;
+  border-radius: 24px;
+  position: relative;
+  border: 1px solid #e2ddd0;
+  background: var(--secondary--color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(19, 41, 78, 0.03);
+}
+
+.seller-box .seller_image_box {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.seller-box .seller_image_box .product-visual {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seller-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent--color);
+  box-shadow: 0 18px 38px rgba(19, 41, 78, 0.09);
+}
+
+.seller-box:hover .seller_image_box .product-visual {
+  transform: scale(1.04) translateY(-3px);
+}
+
+.seller-box .seller_box_content {
+  padding: 16px 4px 4px;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.seller-box .price-dollar {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 800;
+  color: var(--accent--color);
+}
+
+/* Featured Products Tab Dot Indicator */
+.pharmez-tab-link {
+  position: relative;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--black--color);
+  padding: 6px 22px;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.pharmez-tab-link:hover,
+.pharmez-tab-link.active {
+  color: var(--accent--color);
+  font-weight: 700;
+}
+
+.pharmez-tab-link.active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  background-color: var(--accent--color);
+}
+
+/* How It Works Center Circle & Dotted Timeline */
+.pharmez-capsule-badge {
+  background-color: var(--secondary--color);
+  width: 146px;
+  height: 146px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 100%;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.pharmez-work-step-icon {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent--color);
+  border-radius: 100%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 176, 0, 0.35);
+}
+
+/* Promotion Boxes */
+.promotion-box {
+  border-radius: 30px;
+  padding: 46px 42px 52px;
+  transition: transform 0.45s ease-in-out, box-shadow 0.45s ease-in-out;
+}
+
+.promotion-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px rgba(19, 41, 78, 0.1);
+}
+
+.promotion-box.vitamins {
+  background: linear-gradient(135deg, #fff7df 0%, #fce8af 100%);
+  border: 1px solid #f2d57c;
+}
+
+.promotion-box.baby-care {
+  background: linear-gradient(135deg, #eaf0fa 0%, #d4e2f7 100%);
+  border: 1px solid #b9cef0;
+}
+
+.promotion-box.personal-care {
+  background: linear-gradient(135deg, #efece4 0%, #e1dccd 100%);
+  border: 1px solid #d4cebd;
+}
+
+/* News & Articles Image Zoom Hover */
+.article-box .article-image {
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.article-box .article-image img {
+  transition: all 0.6s ease-in-out;
+  border-radius: 30px;
+}
+
+.article-box:hover .article-image img {
+  transform: scale(1.08);
+  opacity: 0.88;
+}
+
+.article-box h4 {
+  transition: color 0.4s ease-in-out;
+}
+
+.article-box:hover h4 {
+  color: var(--accent--color);
+}
+
+/* Back to Top Pulsing Button (#button with spineer animation) */
+#pharmez-back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 60px;
+  height: 60px;
+  border-radius: 100px;
+  background-color: var(--accent--color);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 45;
+  cursor: pointer;
+  animation: spineer 2s infinite;
+  transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+}
+
+[dir="rtl"] #pharmez-back-to-top {
+  right: auto;
+  left: 40px;
+}
+
+#pharmez-back-to-top:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes spineer {
+  from {
+    box-shadow: 0 0 0 0 rgb(45 94 168 / 45%);
+  }
+
+  to {
+    box-shadow: 0 0 0 32px rgba(45, 94, 168, 0.01);
+  }
+}
+
+/* Animate.css Keyframes for WowReveal */
+@keyframes pharmezFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pharmezFadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pharmezFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pharmezFadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pharmezBounceIn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.82, 0.82, 0.82);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale3d(1.04, 1.04, 1.04);
+  }
+
+  80% {
+    transform: scale3d(0.98, 0.98, 0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes pharmezTada {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+
+  10%,
+  20% {
+    transform: scale3d(0.92, 0.92, 0.92) rotate3d(0, 0, 1, -4deg);
+  }
+
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: scale3d(1.08, 1.08, 1.08) rotate3d(0, 0, 1, 4deg);
+  }
+
+  40%,
+  60%,
+  80% {
+    transform: scale3d(1.08, 1.08, 1.08) rotate3d(0, 0, 1, -4deg);
+  }
+
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.wow-fadeIn {
+  animation-name: pharmezFadeIn;
+  animation-fill-mode: both;
+}
+
+.wow-fadeInUp {
+  animation-name: pharmezFadeInUp;
+  animation-fill-mode: both;
+}
+
+.wow-fadeInLeft {
+  animation-name: pharmezFadeInLeft;
+  animation-fill-mode: both;
+}
+
+.wow-fadeInRight {
+  animation-name: pharmezFadeInRight;
+  animation-fill-mode: both;
+}
+
+.wow-bounceIn {
+  animation-name: pharmezBounceIn;
+  animation-fill-mode: both;
+}
+
+.wow-tada {
+  animation-name: pharmezTada;
+  animation-fill-mode: both;
+}
