@@ -14,6 +14,8 @@ import {
   Lock,
   Mail,
   ShieldCheck,
+  Stethoscope,
+  Headphones,
   Store,
   Truck,
   User,
@@ -29,6 +31,18 @@ import type { UserRole } from "@/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
+
+const LIVE_DEMO_CREDENTIALS: Record<
+  UserRole | "support",
+  { email: string; password: string }
+> = {
+  customer: { email: "customer@pharmez.eg", password: "PharmezPass123!" },
+  pharmacy_owner: { email: "pharmacy@pharmez.eg", password: "PharmezPass123!" },
+  pharmacy_staff: { email: "pharmacist@pharmez.eg", password: "PharmezPass123!" },
+  admin: { email: "admin@pharmez.eg", password: "PharmezPass123!" },
+  delivery: { email: "delivery@pharmez.eg", password: "PharmezPass123!" },
+  support: { email: "support@pharmez.eg", password: "PharmezPass123!" },
+};
 
 export function LoginForm() {
   const t = useTranslations("auth");
@@ -86,12 +100,24 @@ export function LoginForm() {
     }
   };
 
-  const handleQuickDemo = async (role: UserRole) => {
+  const handleQuickDemo = async (role: UserRole | "support") => {
     setServerError(null);
-    const { user } = await authApi.loginAsDemoRole(role);
-    setUser(user);
-    toast.success(t("signedInToast", { name: user.name }));
-    router.push(ROLE_DEFAULT_HOME[user.role]);
+    if (isMockApiMode()) {
+      const targetRole: UserRole = role === "support" ? "admin" : role;
+      const { user } = await authApi.loginAsDemoRole(targetRole);
+      setUser(user);
+      toast.success(t("signedInToast", { name: user.name }));
+      router.push(ROLE_DEFAULT_HOME[user.role]);
+      return;
+    }
+    const creds = LIVE_DEMO_CREDENTIALS[role];
+    setValue("email", creds.email, { shouldValidate: true });
+    setValue("password", creds.password, { shouldValidate: true });
+    await onSubmit({
+      email: creds.email,
+      password: creds.password,
+      rememberMe: true,
+    });
   };
 
   return (
@@ -202,55 +228,79 @@ export function LoginForm() {
         </button>
       </form>
 
-      {isMockApiMode() && (
-        <div className="rounded-2xl border border-[#2d5ea8]/12 bg-[#efece4]/60 p-4">
-          <p className="mb-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-[#13294e]/60">
-            {t("demoQuickAccess")}
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
-              onClick={() => handleQuickDemo("customer")}
-            >
-              <User className="h-3.5 w-3.5 text-[#2d5ea8]" />
-              {t("roleCustomer")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
-              onClick={() => handleQuickDemo("pharmacy_owner")}
-            >
-              <Store className="h-3.5 w-3.5 text-[#2d5ea8]" />
-              {t("rolePharmacy")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
-              onClick={() => handleQuickDemo("admin")}
-            >
-              <ShieldCheck className="h-3.5 w-3.5 text-[#2d5ea8]" />
-              {t("roleAdmin")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
-              onClick={() => handleQuickDemo("delivery")}
-            >
-              <Truck className="h-3.5 w-3.5 text-[#2d5ea8]" />
-              {t("roleDelivery")}
-            </Button>
-          </div>
+      <div className="rounded-2xl border border-[#2d5ea8]/12 bg-[#efece4]/60 p-4">
+        <p className="mb-2.5 text-center text-[11px] font-bold uppercase tracking-wider text-[#13294e]/60">
+          {t("demoQuickAccess")}
+        </p>
+        <div className="grid grid-cols-2 gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isSubmitting}
+            className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
+            onClick={() => handleQuickDemo("customer")}
+          >
+            <User className="h-3.5 w-3.5 text-[#2d5ea8]" />
+            {t("roleCustomer")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isSubmitting}
+            className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
+            onClick={() => handleQuickDemo("pharmacy_owner")}
+          >
+            <Store className="h-3.5 w-3.5 text-[#2d5ea8]" />
+            {t("rolePharmacy")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isSubmitting}
+            className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
+            onClick={() => handleQuickDemo("pharmacy_staff")}
+          >
+            <Stethoscope className="h-3.5 w-3.5 text-[#2d5ea8]" />
+            {t("rolePharmacist")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isSubmitting}
+            className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
+            onClick={() => handleQuickDemo("admin")}
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-[#2d5ea8]" />
+            {t("roleAdmin")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isSubmitting}
+            className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
+            onClick={() => handleQuickDemo("delivery")}
+          >
+            <Truck className="h-3.5 w-3.5 text-[#2d5ea8]" />
+            {t("roleDelivery")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={isSubmitting}
+            className="border-[#2d5ea8]/15 bg-white text-xs font-semibold text-[#13294e] hover:border-[#2d5ea8]/35 hover:bg-[#2d5ea8]/5"
+            onClick={() => handleQuickDemo("support")}
+          >
+            <Headphones className="h-3.5 w-3.5 text-[#2d5ea8]" />
+            {t("roleSupport")}
+          </Button>
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,12 @@
 # Pharmez Frontend — Multi-Pharmacy Management System & AI Center
 
-A modern, bilingual (**Arabic RTL / English LTR**) **Next.js App Router** web application for the **Pharmez** Multi-Pharmacy Management System — providing dedicated portals for **Customers**, **Pharmacy Owners & Pharmacists**, **Delivery Agents**, and **Platform Administrators**, alongside a full **Gemini AI Center**.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-2d5ea8?style=for-the-badge&logo=vercel)](https://pharmez-frontend.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-16_App_Router-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+
+> **Live Storefront & AI Center:** https://pharmez-frontend.vercel.app/ · **Live Backend API:** https://pharmez-backend.vercel.app/ · **Backend Repo:** https://github.com/AlbashengineerAhmed/pharmez-backend
+
+A modern, bilingual (**Arabic RTL / English LTR**) **Next.js App Router** web application for the **Pharmez** Multi-Pharmacy Management System — providing dedicated portals for **Customers**, **Pharmacy Owners & Pharmacists**, **Delivery Agents**, and **Platform Administrators**, alongside a full **Gemini AI Center**, complete with **one-click role sign-in buttons** on `/login`.
 
 ---
 
